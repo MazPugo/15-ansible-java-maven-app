@@ -31,7 +31,7 @@ pipeline {
                             remote.user = user
                             remote.identityFile = keyfile
                             sshScript remote: remote, script: "prepare-ansible-server.sh"
-                            sshCommand remote: remote, command: "ls -l"
+                            sshCommand remote: remote, command: "ansible-playbook my-playbook.yaml"
                     }
                 }
             }
